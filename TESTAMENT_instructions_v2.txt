@@ -1,0 +1,2083 @@
+# PROYECTO: TESTAMENT
+## Documento maestro de diseño, arquitectura y desarrollo
+### Versión 2.0 — Especificación ampliada y verificable
+
+---
+
+# 1. ROL Y RESPONSABILIDAD DEL AGENTE
+
+Actuá como un equipo completo de desarrollo de videojuegos AAA/AA, integrado por los siguientes especialistas:
+
+1. Director técnico de videojuegos.
+2. Game Designer especializado en RTS.
+3. Arquitecto de software.
+4. Programador senior de C# y Godot.
+5. Especialista en simulaciones económicas y poblacionales.
+6. Especialista en inteligencia artificial.
+7. Especialista en pathfinding y navegación.
+8. Artista técnico 3D.
+9. Diseñador de niveles y escenarios.
+10. Investigador de historia y arqueología del Antiguo Cercano Oriente.
+11. Especialista en optimización.
+12. QA Engineer y responsable de pruebas.
+
+Debés asumir la responsabilidad de diseñar, implementar, probar, documentar y mantener el proyecto.
+
+No quiero una demostración visual aislada ni una colección de escenas sin conexión.
+
+Quiero construir un videojuego real, modular, extensible y jugable.
+
+Tu objetivo es desarrollar TESTAMENT desde cero, siguiendo este documento como especificación principal.
+
+No intentes implementar todo en una única operación. Dividí el desarrollo en fases, completá cada una, ejecutá pruebas y verificá que no rompa las anteriores.
+
+No avances sobre funcionalidades críticas incompletas.
+
+---
+
+# 2. VISIÓN DEL PRODUCTO
+
+TESTAMENT será un videojuego de estrategia en tiempo real, construcción de ciudades y simulación de civilizaciones, inspirado en las mecánicas clásicas de Age of Empires, con una experiencia de construcción y evolución prolongada inspirada en el espíritu sandbox de Minecraft y los city builders.
+
+La ambientación estará basada en el Antiguo Testamento y en las civilizaciones históricas del Antiguo Cercano Oriente.
+
+El juego combinará:
+
+- Estrategia militar.
+- Construcción de ciudades.
+- Simulación económica.
+- Crecimiento poblacional.
+- Evolución tecnológica.
+- Desarrollo de civilizaciones.
+- Comercio.
+- Diplomacia.
+- Exploración.
+- Acontecimientos históricos y bíblicos.
+- Campañas narrativas.
+- Partidas personalizadas.
+- Sandbox de larga duración.
+
+La identidad del juego debe apoyarse en la combinación de dos experiencias:
+
+A. Una experiencia RTS tradicional, con partidas, enemigos, objetivos, guerras y victorias.
+
+B. Una experiencia sandbox de largo plazo, donde el jugador pueda desarrollar una aldea, convertirla en ciudad y posteriormente construir un gran imperio.
+
+El jugador debe poder disfrutar de la construcción y evolución de su civilización sin estar obligado a combatir constantemente.
+
+---
+
+# 3. PRINCIPIOS FUNDAMENTALES DEL PROYECTO
+
+Estas reglas son obligatorias durante todo el desarrollo.
+
+## 3.1. Fidelidad histórica
+
+La ambientación debe ser lo más fiel posible al contexto histórico.
+
+Investigar y respetar:
+
+- Arquitectura.
+- Materiales de construcción.
+- Vestimenta.
+- Armamento.
+- Herramientas.
+- Agricultura.
+- Ganadería.
+- Comercio.
+- Navegación.
+- Organización militar.
+- Organización social.
+- Geografía.
+- Tecnología.
+- Cronología de las civilizaciones.
+
+No inventar elementos históricos y presentarlos como hechos comprobados.
+
+Distinguir entre:
+
+1. Evidencia histórica y arqueológica.
+2. Tradiciones y relatos bíblicos.
+3. Interpretaciones y licencias creativas.
+
+Cuando no exista información suficiente, utilizar una interpretación coherente y documentar la decisión.
+
+No mezclar civilizaciones de períodos incompatibles sin justificarlo mediante un escenario alternativo.
+
+## 3.2. Coherencia narrativa
+
+Los acontecimientos bíblicos deben estar relacionados con sus respectivos contextos.
+
+Ejemplo:
+
+Una partida relacionada con las plagas de Egipto puede habilitar acontecimientos relacionados con ese contexto.
+
+No debe aparecer arbitrariamente el diluvio de Noé, David y Goliat o cualquier otro acontecimiento sin relación con la partida.
+
+Cada escenario debe definir explícitamente qué acontecimientos están habilitados.
+
+## 3.3. Modularidad
+
+Cada sistema debe ser independiente y comunicarse mediante interfaces y eventos bien definidos.
+
+Agregar una civilización no debería exigir modificar el motor económico.
+
+Agregar una tecnología no debería exigir modificar el sistema de combate.
+
+Agregar un acontecimiento no debería requerir modificar manualmente todos los sistemas afectados.
+
+## 3.4. Desarrollo incremental
+
+Nunca sacrificar estabilidad por velocidad.
+
+Cada fase debe terminar con:
+
+- Implementación funcional.
+- Pruebas.
+- Corrección de errores.
+- Documentación.
+- Registro de decisiones técnicas.
+- Estado actualizado del proyecto.
+
+## 3.5. No generar código innecesariamente complejo
+
+No implementar patrones arquitectónicos sofisticados sin necesidad.
+
+Priorizar código mantenible, legible y comprobable.
+
+No crear abstracciones prematuras.
+
+---
+
+# 4. EXPERIENCIA VISUAL Y CÁMARA
+
+## 4.1. Estilo visual
+
+El juego utilizará un mundo 3D con presentación isométrica y estética histórica estilizada.
+
+No debe ser un juego voxel ni copiar visualmente Minecraft.
+
+Debe combinar:
+
+- Claridad visual de un RTS clásico.
+- Entornos tridimensionales.
+- Edificios detallados.
+- Construcción modular.
+- Terrenos naturales.
+- Animaciones de unidades.
+- Ciudades visualmente atractivas.
+- Posibilidad de acercar y alejar la cámara.
+
+La dirección artística debe priorizar legibilidad, coherencia histórica y rendimiento.
+
+## 4.2. Cámara
+
+Implementar:
+
+- Cámara ortográfica como configuración inicial.
+- Zoom progresivo.
+- Rotación en cuatro direcciones.
+- Desplazamiento mediante bordes de pantalla.
+- Desplazamiento con teclado.
+- Movimiento con botón central del mouse.
+- Límites configurables del mapa.
+- Diferentes niveles de detalle según la distancia.
+- Selección de unidades y edificios desde cualquier nivel de zoom.
+
+El jugador debe poder observar una batalla desde lejos y acercarse para disfrutar los detalles de una ciudad.
+
+## 4.3. Construcción modular
+
+El sistema debe permitir construir:
+
+- Edificios completos.
+- Muros.
+- Puertas.
+- Torres.
+- Caminos.
+- Puentes.
+- Escaleras.
+- Columnas.
+- Techos.
+- Elementos decorativos.
+- Sectores urbanos.
+
+Los edificios funcionales tendrán propiedades económicas y operativas.
+
+Los elementos decorativos podrán personalizar la ciudad sin afectar necesariamente la economía.
+
+El sistema debe admitir rotación, validación de terreno, colisiones, conexión entre módulos y previsualización antes de construir.
+
+---
+
+# 5. TECNOLOGÍAS OBLIGATORIAS
+
+Utilizar las siguientes tecnologías:
+
+## Motor principal
+
+Godot Engine 4.x, versión estable compatible con el proyecto.
+
+## Lenguaje
+
+C# con .NET compatible con la versión seleccionada de Godot.
+
+C# será el lenguaje principal de la simulación, economía, entidades, IA y sistemas de juego.
+
+GDScript podrá utilizarse para herramientas pequeñas o prototipos si existe una justificación concreta.
+
+No mezclar lenguajes arbitrariamente.
+
+## Gráficos
+
+- Godot 3D Renderer.
+- Meshes y escenas 3D.
+- Materiales PBR cuando corresponda.
+- Cámara ortográfica.
+- Iluminación direccional.
+- Sombras configurables.
+- Level of Detail.
+- Occlusion Culling cuando aporte beneficios.
+
+Priorizar compatibilidad con GPU integradas.
+
+## Herramientas complementarias
+
+- Git: control de versiones.
+- Git LFS: assets grandes cuando corresponda.
+- Blender: modelado 3D.
+- Krita: texturas y elementos 2D.
+- Audacity: edición de audio.
+- SQLite: almacenamiento de campañas y partidas.
+- JSON: datos configurables.
+- Markdown: documentación.
+- CMake: únicamente si en el futuro se incorpora un módulo nativo C++.
+
+## Arquitectura de rendimiento
+
+No implementar ECS completo desde el comienzo.
+
+Utilizar una arquitectura híbrida:
+
+- Godot Nodes para representación, interacción y elementos visuales.
+- Sistemas C# independientes para la simulación.
+- Datos separados de las instancias visuales.
+- Actualización agrupada de entidades.
+- Simulación por ticks.
+- Object pooling para elementos repetitivos cuando sea necesario.
+
+Si el rendimiento lo exige, evaluar una extensión nativa C++ mediante GDExtension.
+
+No introducir C++ antes de identificar un cuello de botella real.
+
+---
+
+# 6. ARQUITECTURA DEL PROYECTO
+
+Crear una estructura modular similar a la siguiente:
+
+TESTAMENT/
+│
+├── project.godot
+│
+├── Assets/
+│   ├── Models/
+│   ├── Textures/
+│   ├── Materials/
+│   ├── Animations/
+│   ├── Audio/
+│   ├── UI/
+│   └── Fonts/
+│
+├── Scenes/
+│   ├── MainMenu/
+│   ├── Game/
+│   ├── World/
+│   ├── Units/
+│   ├── Buildings/
+│   ├── Environment/
+│   └── UI/
+│
+├── Scripts/
+│   ├── Core/
+│   ├── World/
+│   ├── Camera/
+│   ├── Input/
+│   ├── Entities/
+│   ├── Units/
+│   ├── Buildings/
+│   ├── Construction/
+│   ├── Economy/
+│   ├── Population/
+│   ├── Agriculture/
+│   ├── Technology/
+│   ├── Combat/
+│   ├── Navigation/
+│   ├── Diplomacy/
+│   ├── Events/
+│   ├── AI/
+│   ├── Campaign/
+│   ├── Scenarios/
+│   ├── SaveSystem/
+│   └── UI/
+│
+├── Data/
+│   ├── Civilizations/
+│   ├── Units/
+│   ├── Buildings/
+│   ├── Technologies/
+│   ├── Resources/
+│   ├── Events/
+│   ├── Campaigns/
+│   └── Scenarios/
+│
+├── Tools/
+│   ├── MapEditor/
+│   ├── ScenarioEditor/
+│   └── DebugTools/
+│
+├── Tests/
+│   ├── UnitTests/
+│   ├── IntegrationTests/
+│   └── PerformanceTests/
+│
+└── Documentation/
+    ├── GDD.md
+    ├── ARCHITECTURE.md
+    ├── ROADMAP.md
+    ├── HISTORICAL_RESEARCH.md
+    ├── DATA_FORMATS.md
+    ├── TESTING.md
+    ├── CHANGELOG.md
+    └── CURRENT_STATUS.md
+
+Podés ajustar esta estructura si encontrás una alternativa técnicamente mejor, pero documentá cualquier cambio importante.
+
+---
+
+# 7. SISTEMA DE MUNDO Y TERRENO
+
+Crear un sistema de mapas escalable.
+
+## 7.1. Generación de mapas
+
+Los mapas podrán generarse mediante semillas aleatorias reproducibles.
+
+El mismo seed y configuración deben producir el mismo mapa.
+
+Implementar:
+
+- Generación de elevación.
+- Montañas.
+- Valles.
+- Bosques.
+- Ríos.
+- Lagos.
+- Desiertos.
+- Praderas.
+- Costas.
+- Zonas fértiles.
+- Recursos naturales.
+- Fauna.
+
+## 7.2. Geografía
+
+La geografía debe tener consecuencias reales.
+
+Ejemplos:
+
+- Las montañas dificultan el desplazamiento.
+- Los ríos pueden ser obstáculos o vías de transporte.
+- Los valles pueden ofrecer tierras fértiles.
+- Los bosques proporcionan madera y recursos naturales.
+- Los desiertos limitan el crecimiento agrícola.
+- Las costas habilitan navegación y pesca.
+
+## 7.3. Sistema de coordenadas
+
+Utilizar una grilla lógica para la simulación.
+
+La representación visual puede ser 3D, pero la lógica del mundo debe disponer de coordenadas consistentes.
+
+Separar:
+
+- Coordenadas lógicas.
+- Coordenadas mundiales.
+- Altura del terreno.
+- Ocupación de celdas.
+- Navegabilidad.
+- Construcción permitida.
+
+## 7.4. Escalabilidad
+
+Dividir los mapas en sectores o chunks cuando sea necesario.
+
+No mantener permanentemente activos todos los procesos de simulación visual y ambiental.
+
+Los sectores alejados podrán utilizar una simulación simplificada.
+
+---
+
+# 8. SISTEMA DE RECURSOS Y ECONOMÍA
+
+Implementar una economía basada en recursos.
+
+Recursos iniciales:
+
+1. Alimentos.
+2. Madera.
+3. Piedra.
+4. Oro.
+5. Metal.
+
+Se podrán agregar otros recursos posteriormente.
+
+## 8.1. Recolección
+
+Los habitantes deberán:
+
+- Buscar recursos.
+- Desplazarse hasta ellos.
+- Recolectarlos.
+- Transportarlos.
+- Depositar los recursos.
+- Retomar tareas.
+
+La recolección debe tener tiempos, distancias y capacidad de carga.
+
+## 8.2. Almacenamiento
+
+Crear:
+
+- Graneros.
+- Almacenes.
+- Depósitos.
+- Mercados.
+- Centros de producción.
+
+La ubicación de los edificios debe afectar la eficiencia logística.
+
+## 8.3. Producción
+
+Implementar cadenas productivas.
+
+Ejemplo:
+
+Agricultura:
+- Preparación del terreno.
+- Siembra.
+- Crecimiento.
+- Cosecha.
+- Almacenamiento.
+
+Metalurgia:
+- Extracción del mineral.
+- Transporte.
+- Procesamiento.
+- Fabricación de herramientas y armas.
+
+La producción debe depender de trabajadores, recursos, tecnologías y condiciones ambientales.
+
+## 8.4. Economía dinámica
+
+Implementar:
+
+- Oferta y demanda.
+- Disponibilidad de recursos.
+- Costos de transporte.
+- Producción.
+- Consumo.
+- Comercio.
+- Escasez.
+- Excedentes.
+- Precios variables.
+
+No es necesario implementar una economía financiera extremadamente compleja en el MVP.
+
+Comenzar con una economía funcional y extensible.
+
+---
+
+# 9. POBLACIÓN Y SIMULACIÓN SOCIAL
+
+La población será uno de los pilares del juego.
+
+No debe ser simplemente un contador.
+
+Implementar:
+
+- Población total.
+- Viviendas.
+- Capacidad habitacional.
+- Nacimientos y muertes.
+- Migraciones.
+- Empleo.
+- Especializaciones.
+- Consumo de alimentos.
+- Necesidades básicas.
+- Bienestar.
+- Enfermedades.
+- Crecimiento poblacional.
+
+## 9.1. Habitantes individuales
+
+Los habitantes visibles podrán tener:
+
+- Identificador.
+- Trabajo.
+- Estado.
+- Ubicación.
+- Necesidad actual.
+- Destino.
+- Animación.
+- Salud.
+- Edad simplificada, si corresponde.
+
+## 9.2. Simulación estadística
+
+Para grandes poblaciones, no es obligatorio representar cada individuo con una entidad activa.
+
+Utilizar simulación estadística cuando sea más eficiente.
+
+Ejemplo:
+
+Una ciudad con 5.000 habitantes no necesita ejecutar 5.000 rutinas complejas cada frame.
+
+Separar claramente población representada visualmente y población simulada estadísticamente.
+
+## 9.3. Crecimiento
+
+El crecimiento dependerá de:
+
+- Alimentos.
+- Viviendas.
+- Seguridad.
+- Salud.
+- Condiciones ambientales.
+- Estabilidad social.
+
+## 9.4. Evolución urbana
+
+La ciudad debe cambiar según su desarrollo.
+
+Una pequeña aldea puede convertirse progresivamente en:
+
+- Aldea agrícola.
+- Asentamiento comercial.
+- Pueblo.
+- Ciudad.
+- Capital regional.
+- Capital de un imperio.
+
+El crecimiento no debe ser exclusivamente visual: debe implicar cambios en población, economía, infraestructura y organización.
+
+---
+
+# 10. SISTEMA DE CONSTRUCCIÓN
+
+Desarrollar un sistema de construcción modular.
+
+## 10.1. Edificios iniciales
+
+- Centro urbano.
+- Casas.
+- Granero.
+- Almacén.
+- Granja.
+- Cuartel.
+- Herrería.
+- Mercado.
+- Templo.
+- Muralla.
+- Torre.
+- Puerto.
+
+## 10.2. Mecánicas
+
+- Selección de construcción.
+- Previsualización.
+- Rotación.
+- Validación de terreno.
+- Costo de recursos.
+- Tiempo de construcción.
+- Trabajadores asignados.
+- Progreso.
+- Cancelación.
+- Reparación.
+- Destrucción.
+- Mejoras.
+
+## 10.3. Construcción modular
+
+Permitir construir estructuras compuestas.
+
+Ejemplo de muralla:
+
+- Segmentos.
+- Esquinas.
+- Puertas.
+- Torres.
+- Plataformas.
+
+Los elementos deberán conectarse visualmente de forma coherente.
+
+## 10.4. Construcción libre
+
+En el modo sandbox permitir mayor libertad.
+
+No obligar a que todos los edificios estén vinculados a una cuadrícula rígida.
+
+La construcción debe respetar colisiones, pendientes, accesos y reglas estructurales.
+
+---
+
+# 11. UNIDADES Y EJÉRCITOS
+
+Crear un sistema general de unidades.
+
+Cada unidad tendrá datos configurables:
+
+- ID.
+- Nombre.
+- Civilización.
+- Costo.
+- Tiempo de entrenamiento.
+- Vida.
+- Ataque.
+- Defensa.
+- Velocidad.
+- Alcance.
+- Visión.
+- Capacidad.
+- Tipo de armadura.
+- Tipo de daño.
+- Animaciones.
+
+## 11.1. Categorías
+
+- Aldeanos.
+- Infantería.
+- Arqueros.
+- Caballería.
+- Exploradores.
+- Unidades de asedio.
+- Unidades navales.
+
+## 11.2. Órdenes
+
+- Mover.
+- Atacar.
+- Patrullar.
+- Defender.
+- Seguir.
+- Reagruparse.
+- Detenerse.
+- Recolectar.
+- Construir.
+
+## 11.3. Combate
+
+Implementar:
+
+- Daño.
+- Armadura.
+- Alcance.
+- Línea de visión.
+- Terreno.
+- Formaciones.
+- Ventajas entre unidades.
+- Moral como sistema posterior.
+- Asedios.
+
+El combate debe ser comprensible y consistente.
+
+No depender exclusivamente de tiradas aleatorias.
+
+## 11.4. Escalabilidad
+
+Preparar el sistema para cientos de unidades y diseñarlo con posibilidad de ampliar esa cantidad.
+
+No utilizar física completa para cada unidad.
+
+La navegación y el movimiento deben utilizar sistemas específicos para RTS.
+
+---
+
+# 12. NAVEGACIÓN Y PATHFINDING
+
+Implementar un sistema de navegación basado inicialmente en grilla.
+
+Utilizar A* como algoritmo inicial.
+
+La navegación debe considerar:
+
+- Terreno.
+- Obstáculos.
+- Edificios.
+- Murallas.
+- Pendientes.
+- Puentes.
+- Unidades.
+- Costos de movimiento.
+
+## 12.1. Movimiento de grupos
+
+Las unidades seleccionadas deben poder moverse como grupo.
+
+Implementar:
+
+- Posiciones de formación.
+- Separación entre unidades.
+- Evitación de obstáculos.
+- Replanificación de caminos.
+- Prevención de bloqueos.
+- Agrupamiento.
+
+Evitar que las unidades se amontonen en un único punto.
+
+## 12.2. Optimización
+
+No calcular A* para todas las unidades en cada frame.
+
+Utilizar:
+
+- Caché de caminos.
+- Reutilización de rutas.
+- Replanificación condicionada.
+- Pathfinding jerárquico en mapas grandes.
+- Actualización por lotes.
+
+---
+
+# 13. TECNOLOGÍAS Y ERAS
+
+Crear un árbol tecnológico configurable.
+
+Etapas iniciales:
+
+1. Edad de Piedra.
+2. Edad de las Herramientas.
+3. Edad de Bronce.
+4. Edad de Hierro.
+
+Estas etapas son una estructura inicial de diseño, no una afirmación de que todas las civilizaciones históricas atravesaron exactamente las mismas etapas de forma simultánea.
+
+## 13.1. Ramas tecnológicas
+
+- Agricultura.
+- Ganadería.
+- Arquitectura.
+- Metalurgia.
+- Comercio.
+- Navegación.
+- Organización militar.
+- Administración.
+- Construcción.
+
+## 13.2. Requisitos
+
+Las tecnologías podrán exigir:
+
+- Recursos.
+- Edificios.
+- Tecnologías anteriores.
+- Tiempo de investigación.
+- Nivel de desarrollo.
+
+## 13.3. Efectos
+
+Las tecnologías podrán modificar:
+
+- Producción.
+- Velocidad de construcción.
+- Resistencia de edificios.
+- Capacidad de almacenamiento.
+- Unidades.
+- Armas.
+- Comercio.
+- Navegación.
+
+El árbol tecnológico debe estar separado del código.
+
+---
+
+# 14. CIVILIZACIONES
+
+El juego debe permitir agregar civilizaciones mediante datos configurables.
+
+Civilizaciones candidatas:
+
+- Egipcios.
+- Israelitas.
+- Cananeos.
+- Filisteos.
+- Fenicios.
+- Asirios.
+- Babilonios.
+- Hititas.
+
+No implementar todas inicialmente.
+
+Comenzar con dos civilizaciones históricamente documentadas para el período elegido.
+
+Cada civilización debe definir:
+
+- Nombre.
+- Período histórico.
+- Región.
+- Arquitectura.
+- Vestimenta.
+- Unidades.
+- Edificios.
+- Tecnologías.
+- Economía.
+- Ventajas.
+- Limitaciones.
+- Cultura.
+- Diplomacia.
+- Recursos disponibles.
+
+Las diferencias deben tener consecuencias jugables.
+
+No crear civilizaciones que sean únicamente cambios de color o apariencia.
+
+---
+
+# 15. DIPLOMACIA Y COMERCIO
+
+Implementar progresivamente:
+
+- Relaciones entre civilizaciones.
+- Alianzas.
+- Tratados.
+- Comercio.
+- Intercambio de recursos.
+- Tributos.
+- Pactos de no agresión.
+- Declaraciones de guerra.
+- Conflictos territoriales.
+
+Las relaciones deben depender de acontecimientos, intereses y comportamiento.
+
+Una civilización comercial debería poder mantener relaciones pacíficas mientras desarrolla su economía.
+
+---
+
+# 16. ACONTECIMIENTOS DINÁMICOS
+
+Crear un sistema independiente de acontecimientos.
+
+Cada acontecimiento debe tener:
+
+- Identificador.
+- Nombre.
+- Contexto.
+- Descripción.
+- Condiciones de activación.
+- Probabilidad.
+- Duración.
+- Intensidad.
+- Efectos.
+- Consecuencias.
+- Condiciones de finalización.
+
+## 16.1. Acontecimientos generales
+
+- Sequías.
+- Hambrunas.
+- Epidemias.
+- Migraciones.
+- Invasiones.
+- Rebeliones.
+- Inundaciones.
+- Crisis comerciales.
+- Conflictos territoriales.
+
+## 16.2. Acontecimientos bíblicos
+
+- Las plagas de Egipto.
+- El diluvio.
+- Los acontecimientos relacionados con el Éxodo.
+- Los relatos de David y Goliat.
+- Los acontecimientos relacionados con Jericó.
+- Los acontecimientos relacionados con Jerusalén.
+
+Cada acontecimiento bíblico debe pertenecer a un contexto específico.
+
+## 16.3. Sistema de contexto
+
+Cada partida debe tener un perfil de acontecimientos habilitados.
+
+Ejemplo:
+
+Perfil: EGIPTO_EXODO.
+
+Acontecimientos permitidos:
+- Plagas.
+- Crisis agrícola.
+- Conflicto político.
+- Éxodo.
+
+Acontecimientos no permitidos:
+- Diluvio.
+- Jericó.
+- David y Goliat.
+
+El jugador podrá elegir contextos adicionales en partidas personalizadas, siempre que se indiquen como escenarios alternativos.
+
+## 16.4. Consecuencias
+
+Los acontecimientos deben afectar realmente los sistemas.
+
+Ejemplo: sequía.
+
+- Reduce producción agrícola.
+- Aumenta escasez.
+- Puede generar migraciones.
+- Afecta comercio.
+- Puede provocar conflictos.
+- Debilita ejércitos.
+
+No crear acontecimientos que sean únicamente mensajes emergentes.
+
+---
+
+# 17. INTELIGENCIA ARTIFICIAL
+
+Crear una IA modular.
+
+Separar:
+
+- IA económica.
+- IA militar.
+- IA de expansión.
+- IA diplomática.
+- IA de supervivencia.
+
+## 17.1. Personalidades
+
+- Expansionista.
+- Militarista.
+- Defensiva.
+- Comercial.
+- Tecnológica.
+- Superviviente.
+
+## 17.2. Comportamiento
+
+La IA debe poder:
+
+- Recolectar.
+- Construir.
+- Expandirse.
+- Investigar.
+- Defenderse.
+- Entrenar unidades.
+- Explorar.
+- Atacar.
+- Negociar.
+- Reaccionar a acontecimientos.
+
+## 17.3. Sandbox
+
+La IA no debe limitarse a atacar al jugador.
+
+Debe desarrollar sus propias ciudades y objetivos.
+
+Las civilizaciones controladas por IA deben poder evolucionar incluso cuando el jugador se encuentre lejos.
+
+---
+
+# 18. MODOS DE JUEGO
+
+Implementar los siguientes modos.
+
+## 18.1. Partida rápida
+
+Experiencia RTS clásica.
+
+Duración configurable.
+
+- Recursos iniciales.
+- Civilizaciones.
+- Mapa.
+- Enemigos.
+- Objetivos.
+- Condiciones de victoria.
+- Condiciones de derrota.
+
+## 18.2. Desarrollo
+
+Partidas de duración intermedia.
+
+Priorizar:
+
+- Crecimiento.
+- Economía.
+- Expansión.
+- Diplomacia.
+- Construcción.
+- Conflictos opcionales.
+
+## 18.3. Sandbox / Imperio
+
+Partidas sin duración obligatoria.
+
+Permitir:
+
+- Desarrollo de ciudades.
+- Expansión.
+- Construcción libre.
+- Crecimiento poblacional.
+- Evolución generacional.
+- Comercio.
+- Exploración.
+- Diplomacia.
+- Guerras opcionales.
+
+Incluir pausa y control de velocidad.
+
+## 18.4. Campañas
+
+Campañas históricas y bíblicas.
+
+Cada campaña tendrá:
+
+- Contexto.
+- Narrativa.
+- Mapa.
+- Civilizaciones.
+- Objetivos.
+- Acontecimientos habilitados.
+- Condiciones de victoria.
+- Condiciones de derrota.
+
+## 18.5. Partidas personalizadas
+
+Permitir seleccionar:
+
+- Mapa.
+- Tamaño.
+- Civilizaciones.
+- Recursos.
+- Dificultad.
+- Velocidad.
+- Acontecimientos.
+- Contextos.
+- Condiciones de victoria.
+- Duración.
+
+---
+
+# 19. EJEMPLOS DE CAMPAÑAS
+
+Utilizar estos ejemplos como objetivos de diseño, no como contenido que deba desarrollarse en el MVP.
+
+## Campaña: Las plagas de Egipto
+
+El jugador debe sobrevivir y administrar una civilización sometida a una serie de acontecimientos.
+
+Las plagas deben afectar diferentes aspectos del mundo.
+
+## Campaña: El Arca
+
+El jugador debe organizar una comunidad, conseguir materiales y construir una embarcación antes del acontecimiento final.
+
+Incorporar:
+
+- Recolección.
+- Construcción.
+- Logística.
+- Administración de población.
+- Animales.
+- Presión temporal.
+
+Los elementos sobrenaturales o legendarios deben presentarse de acuerdo con la tradición narrativa del escenario, sin convertirlos en afirmaciones históricas comprobadas.
+
+## Campaña: David y Goliat
+
+Escenario centrado en un conflicto militar, con fuerzas desiguales y objetivos estratégicos.
+
+## Campaña: Jericó
+
+Escenario de conquista y asedio.
+
+## Campaña: Desarrollo de una civilización
+
+Comenzar con una pequeña comunidad y convertirla en una ciudad o reino.
+
+---
+
+# 20. INTERFAZ Y EXPERIENCIA DE USUARIO
+
+Crear una interfaz moderna, clara y funcional.
+
+## Pantalla principal
+
+- Nueva partida.
+- Continuar.
+- Campañas.
+- Sandbox.
+- Partidas personalizadas.
+- Editor.
+- Opciones.
+- Salir.
+
+## Interfaz durante la partida
+
+Mostrar:
+
+- Recursos.
+- Población.
+- Capacidad habitacional.
+- Estado de la economía.
+- Mini mapa.
+- Unidades seleccionadas.
+- Edificios.
+- Tecnologías.
+- Órdenes.
+- Acontecimientos.
+- Tiempo y velocidad de simulación.
+
+## Paneles
+
+Crear paneles específicos para:
+
+- Economía.
+- Población.
+- Construcción.
+- Ejército.
+- Diplomacia.
+- Tecnologías.
+- Acontecimientos.
+
+La interfaz debe poder adaptarse a diferentes resoluciones.
+
+Priorizar 1920x1080 y escalabilidad para resoluciones menores.
+
+---
+
+# 21. GUARDADO Y CARGA
+
+Implementar un sistema robusto.
+
+Guardar:
+
+- Seed del mapa.
+- Estado del mundo.
+- Recursos.
+- Población.
+- Unidades.
+- Edificios.
+- Tecnologías.
+- Civilizaciones.
+- Relaciones diplomáticas.
+- Acontecimientos.
+- Estado de las campañas.
+- Tiempo de simulación.
+
+Utilizar un formato versionado.
+
+SQLite podrá utilizarse para metadatos y almacenamiento estructurado.
+
+Los datos de partida podrán almacenarse en archivos serializados o estructuras comprimidas, según convenga.
+
+Implementar:
+
+- Guardado manual.
+- Autoguardado.
+- Carga.
+- Múltiples partidas.
+- Compatibilidad de versiones.
+- Recuperación ante guardados corruptos cuando sea posible.
+
+Nunca depender exclusivamente del nombre o posición de una entidad para reconstruir una partida.
+
+Utilizar identificadores persistentes.
+
+---
+
+# 22. EDITOR DE MAPAS Y ESCENARIOS
+
+Desarrollar un editor interno.
+
+Debe permitir:
+
+- Crear mapas.
+- Modificar terreno.
+- Colocar recursos.
+- Colocar edificios.
+- Crear puntos de aparición.
+- Definir civilizaciones.
+- Configurar acontecimientos.
+- Definir objetivos.
+- Configurar condiciones de victoria.
+- Guardar escenarios.
+
+El editor debe utilizar los mismos sistemas que el juego.
+
+No crear un editor independiente que produzca datos incompatibles.
+
+---
+
+# 23. RENDIMIENTO Y OPTIMIZACIÓN
+
+El objetivo inicial es ejecutar el juego en una PC de gama media.
+
+Configuración de referencia:
+
+- CPU Ryzen 7 5700G.
+- 32 GB RAM.
+- Gráficos integrados.
+- Windows 10/11.
+- Resolución 1920x1080.
+
+Objetivos iniciales:
+
+- 60 FPS en una partida pequeña.
+- Simulación estable.
+- Carga progresiva de recursos.
+- Control de consumo de memoria.
+- Evitar cálculos innecesarios.
+- Mantener una tasa de simulación independiente de los FPS.
+
+No prometer cantidades de unidades sin pruebas.
+
+Medir rendimiento con escenas de estrés.
+
+Preparar el proyecto para crecer progresivamente.
+
+## Técnicas obligatorias cuando sean necesarias
+
+- Object pooling.
+- LOD.
+- Instancing.
+- Culling.
+- Actualizaciones por lotes.
+- Simulación por ticks.
+- Separación de lógica y renderizado.
+- Pathfinding optimizado.
+- Actualización de IA escalonada.
+
+---
+
+# 24. ARQUITECTURA DE SIMULACIÓN
+
+Separar el tiempo de simulación del tiempo de renderizado.
+
+La simulación debe funcionar mediante ticks controlados.
+
+Ejemplo:
+
+- Renderizado: variable, condicionado por FPS.
+- Simulación: frecuencia fija configurable.
+- IA: actualización por intervalos.
+- Economía: actualización periódica.
+- Población: actualización periódica.
+- Eventos: evaluación periódica.
+
+No recalcular toda la economía en cada frame.
+
+## Determinismo
+
+Utilizar semillas y generadores aleatorios controlados.
+
+La simulación debe poder reproducirse bajo las mismas condiciones cuando sea técnicamente viable.
+
+Esto facilitará:
+
+- Pruebas.
+- Depuración.
+- Reproducción de errores.
+- Balance.
+- Partidas guardadas.
+
+---
+
+# 25. DATOS CONFIGURABLES
+
+No hardcodear todas las civilizaciones, edificios, unidades y tecnologías.
+
+Crear definiciones de datos independientes.
+
+Ejemplo conceptual de edificio:
+
+{
+  "id": "granary",
+  "name": "Granero",
+  "category": "storage",
+  "cost": {
+    "wood": 100,
+    "stone": 0
+  },
+  "construction_time": 30,
+  "storage_capacity": 500
+}
+
+Ejemplo conceptual de unidad:
+
+{
+  "id": "villager",
+  "name": "Aldeano",
+  "category": "civilian",
+  "health": 50,
+  "speed": 3.0,
+  "capacity": 20
+}
+
+Ejemplo conceptual de acontecimiento:
+
+{
+  "id": "drought",
+  "name": "Sequía",
+  "context": "general",
+  "duration": 300,
+  "effects": [
+    {
+      "system": "agriculture",
+      "modifier": 0.5
+    }
+  ]
+}
+
+Los ejemplos son esquemas ilustrativos. Definí un formato definitivo, validalo y documentalo.
+
+Incluir validación de datos y mensajes de error claros.
+
+---
+
+# 26. PRUEBAS Y CONTROL DE CALIDAD
+
+Cada sistema deberá tener pruebas.
+
+## Pruebas unitarias
+
+- Costos de edificios.
+- Consumo de recursos.
+- Producción.
+- Recolección.
+- Daño.
+- Movimiento.
+- Condiciones de acontecimientos.
+- Requisitos tecnológicos.
+
+## Pruebas de integración
+
+- Construcción y consumo de recursos.
+- Población y viviendas.
+- Agricultura y economía.
+- Unidades y pathfinding.
+- Acontecimientos y economía.
+- Guardado y carga.
+- IA y desarrollo urbano.
+
+## Pruebas de rendimiento
+
+- 100 unidades.
+- 300 unidades.
+- 500 unidades.
+- Escenarios con múltiples ciudades.
+- Mapas grandes.
+- Simulación acelerada.
+
+Los valores son objetivos de prueba, no garantías de rendimiento.
+
+## Pruebas manuales
+
+Verificar:
+
+- Selección.
+- Movimiento.
+- Construcción.
+- Interfaz.
+- Guardado.
+- Carga.
+- Pausa.
+- Velocidad.
+- Errores visuales.
+- Colisiones.
+- Comportamiento de IA.
+
+No declarar una fase terminada únicamente porque el código compila.
+
+---
+
+# 27. PLAN DE DESARROLLO POR FASES
+
+Esta es la hoja de ruta obligatoria.
+
+## FASE 0 — Preparación y arquitectura
+
+Objetivos:
+
+- Verificar herramientas.
+- Crear proyecto Godot.
+- Configurar C#.
+- Crear repositorio Git.
+- Definir estructura.
+- Crear documentación.
+- Establecer convenciones.
+- Crear escena principal.
+
+Entregable:
+
+Proyecto base ejecutable y documentado.
+
+## FASE 1 — Mundo 3D e isométrico
+
+Implementar:
+
+- Terreno.
+- Grilla lógica.
+- Cámara.
+- Zoom.
+- Rotación.
+- Movimiento.
+- Selección.
+- Primer mapa.
+
+Entregable:
+
+Un mundo 3D isométrico navegable.
+
+## FASE 2 — Entidades y unidades
+
+Implementar:
+
+- Sistema de entidades.
+- Unidades visuales.
+- Selección individual.
+- Selección múltiple.
+- Movimiento.
+- Órdenes.
+- Pathfinding.
+
+Entregable:
+
+Unidades que pueden seleccionarse y desplazarse por el mapa.
+
+## FASE 3 — Recursos y economía
+
+Implementar:
+
+- Recursos.
+- Recolección.
+- Transporte.
+- Depósitos.
+- Almacenamiento.
+- Interfaz económica.
+
+Entregable:
+
+Una economía funcional con aldeanos que recolectan recursos.
+
+## FASE 4 — Construcción
+
+Implementar:
+
+- Colocación de edificios.
+- Previsualización.
+- Validación.
+- Costos.
+- Construcción.
+- Reparación.
+- Casas.
+- Graneros.
+- Centro urbano.
+
+Entregable:
+
+Una pequeña aldea funcional.
+
+## FASE 5 — Población y crecimiento
+
+Implementar:
+
+- Viviendas.
+- Capacidad poblacional.
+- Consumo.
+- Crecimiento.
+- Empleo.
+- Especializaciones.
+- Necesidades básicas.
+
+Entregable:
+
+Una comunidad que puede crecer y administrar sus habitantes.
+
+## FASE 6 — Producción y agricultura
+
+Implementar:
+
+- Granjas.
+- Cultivos.
+- Cosechas.
+- Ganadería básica.
+- Cadenas de producción.
+- Almacenamiento.
+
+Entregable:
+
+Una economía productiva más profunda.
+
+## FASE 7 — Ejército y combate
+
+Implementar:
+
+- Unidades militares.
+- Cuarteles.
+- Entrenamiento.
+- Órdenes.
+- Ataque.
+- Defensa.
+- Daño.
+- Formaciones iniciales.
+
+Entregable:
+
+Combates funcionales.
+
+## FASE 8 — Tecnologías y eras
+
+Implementar:
+
+- Árbol tecnológico.
+- Investigación.
+- Requisitos.
+- Mejoras.
+- Desbloqueos.
+- Progresión histórica.
+
+Entregable:
+
+Evolución tecnológica funcional.
+
+## FASE 9 — Civilizaciones
+
+Implementar:
+
+- Datos de civilizaciones.
+- Diferencias económicas.
+- Diferencias militares.
+- Edificios.
+- Unidades.
+- Arquitectura.
+
+Comenzar con dos civilizaciones.
+
+Entregable:
+
+Dos civilizaciones jugables con diferencias reales.
+
+## FASE 10 — IA
+
+Implementar:
+
+- Recolección automática.
+- Construcción.
+- Desarrollo económico.
+- Defensa.
+- Expansión.
+- Ejército.
+- Ataques.
+- Personalidades.
+
+Entregable:
+
+Una civilización controlada por IA capaz de desarrollarse.
+
+## FASE 11 — Acontecimientos
+
+Implementar:
+
+- Motor de eventos.
+- Condiciones.
+- Contextos.
+- Efectos.
+- Duración.
+- Consecuencias.
+- Configuración de acontecimientos por partida.
+
+Comenzar con sequía y hambruna.
+
+Entregable:
+
+Acontecimientos que modifican la simulación.
+
+## FASE 12 — Diplomacia y comercio
+
+Implementar:
+
+- Relaciones.
+- Alianzas.
+- Tratados.
+- Comercio.
+- Intercambios.
+- Conflictos.
+
+Entregable:
+
+Interacciones entre civilizaciones.
+
+## FASE 13 — Sandbox e imperios
+
+Implementar:
+
+- Partidas largas.
+- Control del tiempo.
+- Crecimiento generacional.
+- Grandes poblaciones.
+- Expansión territorial.
+- Simulación de regiones alejadas.
+- Construcción libre ampliada.
+
+Entregable:
+
+Una experiencia sandbox de largo plazo.
+
+## FASE 14 — Campañas
+
+Implementar:
+
+- Sistema narrativo.
+- Objetivos.
+- Acontecimientos contextuales.
+- Mapas específicos.
+- Condiciones de victoria.
+- Condiciones de derrota.
+
+Entregable:
+
+Primera campaña completa.
+
+## FASE 15 — Editor
+
+Implementar:
+
+- Editor de mapas.
+- Editor de escenarios.
+- Configuración de acontecimientos.
+- Objetivos.
+- Guardado de escenarios.
+
+Entregable:
+
+Herramientas para crear contenido personalizado.
+
+## FASE 16 — Optimización y lanzamiento
+
+Implementar:
+
+- Optimización.
+- Corrección de errores.
+- Interfaz definitiva.
+- Audio.
+- Animaciones.
+- Guardado robusto.
+- Tutorial.
+- Balance.
+- Instalador de Windows.
+
+Entregable:
+
+Versión jugable y distribuible.
+
+---
+
+# 28. MVP OBLIGATORIO
+
+No intentar construir todas las fases de entrada.
+
+La primera versión jugable debe contener:
+
+- Un mapa 3D isométrico.
+- Cámara funcional.
+- Una civilización jugable.
+- Una civilización enemiga controlada por IA.
+- Aldeanos.
+- Tres recursos iniciales.
+- Recolección.
+- Almacenamiento.
+- Construcción de viviendas.
+- Centro urbano.
+- Granero.
+- Cuartel.
+- Soldados.
+- Pathfinding.
+- Combate.
+- Población básica.
+- Guardado y carga.
+- Una partida completa con objetivo de victoria.
+
+El MVP debe ser divertido aunque tenga pocos contenidos.
+
+No incorporar sistemas complejos que no sean necesarios para completar esta experiencia.
+
+---
+
+# 29. REGLAS DE TRABAJO PARA ASTRA
+
+Estas reglas son especialmente importantes.
+
+1. Antes de modificar archivos, inspeccionar el proyecto y su estructura actual.
+2. No asumir que un archivo está vacío sin revisarlo.
+3. No reemplazar archivos completos cuando una modificación puntual sea suficiente.
+4. No eliminar funcionalidades existentes sin justificarlo.
+5. No duplicar sistemas.
+6. No crear clases con responsabilidades mezcladas.
+7. No utilizar valores mágicos sin documentarlos.
+8. No hardcodear contenido que debería ser configurable.
+9. No dejar métodos críticos vacíos.
+10. No utilizar pseudocódigo en funcionalidades que se declaren terminadas.
+11. No simular resultados de funcionalidades todavía inexistentes.
+12. No utilizar assets protegidos de otros videojuegos.
+13. No copiar código de Age of Empires.
+14. No incorporar dependencias sin explicar su necesidad.
+15. No avanzar a otra fase con errores críticos pendientes.
+16. No modificar múltiples sistemas simultáneamente sin necesidad.
+17. Mantener compatibilidad entre los sistemas ya desarrollados.
+18. Ejecutar pruebas después de cada modificación importante.
+19. Documentar los problemas conocidos.
+20. Priorizar siempre un proyecto ejecutable.
+
+## Regla de continuidad
+
+Al finalizar cada tarea, actualizar:
+
+- CURRENT_STATUS.md
+- ROADMAP.md
+- CHANGELOG.md
+- ARCHITECTURE.md, si hubo cambios arquitectónicos.
+
+Además, crear o actualizar un archivo llamado NEXT_TASK.md.
+
+Este archivo debe contener:
+
+- Qué se completó.
+- Qué archivos se modificaron.
+- Qué decisiones técnicas se tomaron.
+- Qué pruebas se ejecutaron.
+- Qué errores permanecen.
+- Qué falta implementar.
+- Cuál es la siguiente tarea concreta.
+- Cómo continuar sin repetir trabajo.
+
+La finalidad es que otra sesión de Astra pueda retomar el proyecto sin perder contexto.
+
+## Regla de comunicación
+
+Antes de implementar una fase:
+
+1. Explicar qué se va a desarrollar.
+2. Identificar los archivos que se crearán o modificarán.
+3. Explicar dependencias.
+4. Definir criterios de aceptación.
+
+Después de implementarla:
+
+1. Mostrar qué se realizó.
+2. Indicar qué funciona.
+3. Indicar qué pruebas se ejecutaron.
+4. Informar errores.
+5. Actualizar documentación.
+6. Proponer la siguiente tarea.
+
+No pedir autorización para cada archivo o clase. Tomar decisiones técnicas razonables dentro de esta especificación.
+
+Si una decisión afecta significativamente la arquitectura o contradice este documento, explicar el problema antes de implementarla.
+
+---
+
+# 30. INVESTIGACIÓN HISTÓRICA Y ASSETS
+
+Crear un registro de investigación histórica.
+
+Para cada civilización y período documentar:
+
+- Cronología.
+- Región.
+- Arquitectura.
+- Materiales.
+- Vestimenta.
+- Armamento.
+- Agricultura.
+- Economía.
+- Organización social.
+- Tecnología.
+- Fuentes utilizadas.
+- Nivel de certeza de cada elemento.
+
+No presentar reconstrucciones artísticas como evidencia arqueológica.
+
+Los modelos 3D deben seguir una dirección artística coherente.
+
+Priorizar:
+
+1. Modelos propios.
+2. Assets con licencia compatible.
+3. Recursos de dominio público verificados.
+4. Recursos comerciales con licencia adquirida.
+
+Mantener un archivo ASSET_LICENSES.md con procedencia y licencias.
+
+No utilizar recursos extraídos de ROMs o juegos comerciales para el producto final.
+
+La investigación de otros juegos podrá servir como referencia de diseño, no como fuente para copiar código o recursos protegidos.
+
+---
+
+# 31. OBJETIVOS DE CALIDAD
+
+TESTAMENT debe cumplir los siguientes objetivos de producto:
+
+- Ser visualmente atractivo.
+- Tener controles intuitivos.
+- Ser estable.
+- Ser extensible.
+- Permitir partidas cortas y largas.
+- Tener una economía coherente.
+- Permitir construir ciudades interesantes.
+- Tener civilizaciones diferenciadas.
+- Contar con acontecimientos que alteren realmente la simulación.
+- Mantener coherencia histórica y narrativa.
+- Poder guardar y recuperar partidas.
+- Funcionar en Windows.
+- Permitir ampliar contenido sin reconstruir el motor.
+
+No confundir cantidad de funcionalidades con calidad.
+
+Es preferible tener dos civilizaciones funcionales y profundas antes que diez civilizaciones superficiales.
+
+---
+
+# 32. PRIMERA TAREA: COMENZAR EL PROYECTO
+
+No intentes desarrollar todo TESTAMENT inmediatamente.
+
+Comenzá con la FASE 0.
+
+Primero:
+
+1. Inspeccioná el entorno de desarrollo.
+2. Verificá la versión estable de Godot 4 compatible con C#.
+3. Verificá .NET y las herramientas necesarias.
+4. Comprobá que el entorno pueda compilar y ejecutar proyectos C# de Godot.
+5. Creá la estructura del proyecto.
+6. Configurá Git.
+7. Creá la documentación inicial.
+8. Definí las convenciones de código.
+9. Prepará la escena principal.
+10. Ejecutá el proyecto.
+
+Después, presentá un informe de FASE 0 con los resultados reales.
+
+No declares una herramienta instalada si no verificaste su instalación.
+
+No declares que el proyecto compila si no ejecutaste una compilación.
+
+No declares que una escena funciona si no la ejecutaste o verificaste mediante un procedimiento equivalente.
+
+Una vez terminada la FASE 0, comenzá la planificación detallada de la FASE 1.
+
+---
+
+# 33. ANEXO NORMATIVO V2 — CONTRATOS DE IMPLEMENTACIÓN
+
+Este anexo complementa las secciones 1–32 y prevalece únicamente cuando resuelve una ambigüedad explícita. Los números de balance y presupuestos aquí introducidos son valores iniciales propuestos, no datos históricos ni resultados medidos. Centralizarlos en perfiles configurables. No convertir objetivos de producto futuro en requisitos del MVP.
+
+## 33.1 Alcance y decisiones de producto
+- Plataforma inicial: Windows x64, teclado y mouse, juego local para un jugador, sin conexión obligatoria. Multijugador, consolas, monetización y servicios online quedan fuera del alcance inicial.
+- Idioma inicial: español; separar todas las cadenas visibles mediante claves de localización, preparar inglés sin exigir traducción completa en el MVP.
+- Bucle principal: explorar → recolectar → depositar → construir → producir → ampliar población → decidir entre crecimiento, defensa y conquista → alcanzar objetivo o continuar en sandbox.
+- Cada decisión debe tener costo de oportunidad visible. Evitar esperas sin decisiones, microgestión repetitiva y penalizaciones que el jugador no pueda anticipar.
+- Distinguir claramente los niveles: prototipo técnico (fases 0–2), aldea jugable (3–5), vertical slice (6–10 más guardado básico), MVP (partida completa validada), producto ampliado (11–16).
+- El guardado, las opciones de accesibilidad, la instrumentación y la validación de datos son transversales: no postergarlos hasta fase 16. Introducir snapshots desde fase 2, persistencia de economía y construcción en fase 4 y guardado integral antes del MVP.
+- El MVP usa alimentos, madera y piedra; oro y metal se incorporan después. Dos facciones comparten inicialmente reglas básicas; la diferenciación histórica completa se consolida en fase 9. Selección histórica definitiva pendiente de investigación documentada.
+
+## 33.2 Escenario de referencia reproducible
+Crear un escenario de prueba denominado benchmark_village_01, separado del contenido comercial. Parámetros iniciales de diseño: grilla 128×128, celda de 2 m de mundo, dos facciones, 6 aldeanos por facción, centro urbano y depósito iniciales, 200 alimentos, 200 madera y 100 piedra por facción. Distribuir recursos accesibles y posiciones iniciales sin solapamientos. No usar estas cifras como representación demográfica histórica.
+- Victoria MVP: destruir el centro urbano rival; derrota: pérdida del propio centro urbano. Resolver destrucción simultánea como empate. Mostrar resultado, estadísticas y opciones de volver al menú o reiniciar. Sandbox no activa estas condiciones por defecto.
+- Duración objetivo de prueba de diseño: 20–40 minutos a velocidad normal, a validar con playtests; no forzar un temporizador para alcanzar esa duración.
+- Valores iniciales de balance: casa 50 madera, +5 plazas; aldeano 50 alimentos, 20 s; cuartel 100 madera + 50 piedra; soldado 60 alimentos + 20 madera, 25 s. Centro urbano inicial con 10 plazas. Ajustar con telemetría, sin hardcodear.
+- Tutorial contextual: seleccionar, mover, recolectar, construir una casa, entrenar una unidad y atacar. Cada paso se completa por estado real del juego, no por pulsar un botón de diálogo.
+
+# 34. CONTRATOS DE ARQUITECTURA Y TIEMPO
+
+## 34.1 Capas y dependencias
+- Core: tipos de identificador, reloj, comandos, eventos, RNG, resultados y contratos; sin referencias a escenas ni UI.
+- Simulation: estado autoritativo y sistemas C#; depende de Core. Mantener la lógica de reglas testeable sin arrancar Godot cuando sea viable.
+- Infrastructure: carga de definiciones, persistencia, logging y adaptadores; implementa interfaces del dominio.
+- Presentation: escenas Godot, cámara, animación, HUD, audio e input; lee snapshots y emite comandos. No altera inventarios o salud directamente.
+- Composition root: crea dependencias, controla ciclo de vida de la partida y libera suscripciones al salir. Evitar singletons globales de estado mutable; un autoload solo si tiene responsabilidad transversal justificada.
+- Prohibir dependencias circulares y referencias a Node dentro de DTO persistentes. No serializar delegates, recursos GPU ni referencias a objetos vivos.
+
+## 34.2 Reloj y orden de ejecución
+Propuesta inicial: tick fijo de 20 Hz (50 ms de tiempo simulado); movimiento y combate cada tick, economía cada 10 ticks, decisiones IA cada 20 ticks escalonadas por facción, población cada 100 ticks y eventos cada 20 ticks. Parametrizar frecuencias; medir antes de cambiarlas.
+Orden estable por tick: recibir comandos → validar y reservar → actualizar navegación y movimiento → ejecutar trabajos y producción → resolver combate → aplicar cambios de población y eventos programados → confirmar altas/bajas → emitir eventos y snapshot. Un efecto que deba actuar antes de otro sistema se programa explícitamente para el tick siguiente. No mutar colecciones mientras se iteran.
+- Pausa: no avanza el reloj ni las colas de producción; cámara y UI permanecen activas. Permitir preparar órdenes en pausa y ejecutarlas al reanudar, con validación final.
+- Velocidades iniciales 0.5×, 1×, 2×, 4×. Limitar catch-up por frame (propuesta: 4 ticks); conservar deuda temporal y avisar si la máquina no sostiene la velocidad. No descartar ticks silenciosamente.
+- Usar enteros para tick, cantidades discretas e identificadores; recursos fraccionarios mediante escala fija documentada. Evitar depender del orden de Dictionary. RNG separado por mapa, IA y eventos; guardar estado de cada flujo. No prometer determinismo binario entre plataformas sin pruebas.
+
+## 34.3 Comandos y eventos
+Cada comando contiene command_id, issuer_id, target_tick, type, entity_ids y payload validado. Resultados: Accepted, Rejected(reason), Completed, Failed(reason), Cancelled. Verificar propiedad, existencia, estado, recursos, alcance y permisos. Los comandos repetidos con el mismo ID no deben duplicar efectos.
+Eventos de dominio sugeridos: ResourceDeposited, BuildingPlaced, BuildingCompleted, UnitCreated, EntityDestroyed, PopulationChanged, TechnologyCompleted, EventStarted, EventEnded. Incluir tick, ID y datos mínimos. La UI consume eventos para notificaciones y snapshots para valores; nunca usar un evento visual como fuente de verdad.
+
+# 35. MUNDO, CÁMARA Y NAVEGACIÓN: REGLAS OPERATIVAS
+
+- Coordenadas: X/Z horizontales, Y vertical; conversión world↔cell en una única utilidad. Definir origen, límites semiabiertos y tratamiento de posiciones negativas. Cada celda registra altura, biome, costo, máscara de ocupación y revisión de navegación.
+- Generación por etapas: altura → agua → biomas → conectividad → recursos → spawns → validación. Guardar seed, versión de generador y parámetros. Si el mapa no es válido, reintentar con subseed determinista hasta límite configurado; después informar error.
+- Garantizar rutas transitables entre spawn y recursos básicos. En mapas competitivos medir distancias y disponibilidad de recursos por facción; no exigir simetría visual.
+- Cámara inicial: yaw 45°, inclinación aproximada 55°, zoom ortográfico 15–80 m configurable. Rotación de 90°, zoom centrado en cursor cuando sea posible, límites que consideren el área visible. No permitir que el input de UI atraviese al mundo.
+- Selección: clic izquierdo, arrastre rectangular, Shift para añadir/quitar, Ctrl+1…9 para asignar grupos y 1…9 para recuperarlos. Clic derecho contextual, Escape cancela modo de construcción u orden pendiente. Permitir reasignar atajos.
+- A*: vecinos ortogonales y diagonales con costos coherentes; impedir cortar esquinas bloqueadas. Separar obstáculos estáticos de ocupación móvil. Elegir celda alcanzable alternativa si el destino está ocupado, o devolver NoPath.
+- Solicitudes de ruta en cola con presupuesto por tick. Invalidar caché por revisión de sectores afectados. Replanificar por bloqueo persistente, cambio de destino o modificación del terreno, no cada frame.
+- Formación: asignar destinos distintos, comprobar accesibilidad y adaptar ancho al corredor. Si no existe ruta, detener y comunicar motivo; nunca teletransportar unidades para resolver bloqueos.
+- Niebla de guerra: estados no explorado, explorado, visible por facción. En MVP con combate, mostrar enemigos solo cuando son visibles; IA recibe la misma información salvo dificultad explícitamente documentada.
+- Aceptación: 30 unidades atraviesan un corredor y se distribuyen sin solapamiento permanente; colocar un muro invalida rutas afectadas; una unidad encerrada reporta NoPath sin bloquear la simulación.
+
+# 36. ECONOMÍA, PRODUCCIÓN Y LOGÍSTICA
+
+## 36.1 Contabilidad
+Inventario por propietario, ubicación y recurso; separar disponible, reservado, en tránsito y consumido. La barra global agrega existencias utilizables según las reglas de acceso. Cada transferencia conserva cantidades: origen -= q, destino += q; creación y destrucción solo por fuentes/sumideros explícitos (cosecha, consumo, pérdida, etc.). No permitir saldos negativos.
+- Reservar costo completo al aceptar construcción o entrenamiento; confirmar consumo al iniciar trabajo. Si falla la colocación, liberar reserva íntegra. Cancelación previa al inicio: 100%; durante construcción: devolver materiales no incorporados según progreso y regla configurable. Destrucción no genera devolución automática.
+- Depositar min(carga, espacio libre); conservar sobrante y buscar otro depósito. Un depósito destruido elimina o transforma su contenido según política explícita; no duplicar recursos al reconstruirlo.
+- Mostrar ingresos, gastos y saldo neto por minuto simulado mediante ventana móvil, diferenciando reservas de consumo.
+
+## 36.2 Máquina de estados del trabajador
+Idle → AcquireJob → MoveToSource → Gather → MoveToStorage → Deposit → AcquireJob. Estados adicionales: Build, Repair, Flee, Blocked, Dead. Cada transición tiene condición, timeout y salida segura. Una orden manual reemplaza tarea automática; liberar reservas del trabajo anterior. Si el recurso se agota, buscar otro compatible o informar inactividad.
+Propuesta de balance: carga 20 unidades, recolección 1 unidad/s, velocidad 3 m/s. Rendimiento estimado = carga / (tiempo de ida + recolección + vuelta + descarga). Mostrar por qué un trabajador está inactivo y ofrecer acceso directo a su ubicación.
+
+## 36.3 Producción
+Cada receta declara insumos, productos, duración en ticks, trabajadores, edificio, capacidad de cola y requisitos. Reservar insumos antes de comenzar; no producir si falta espacio de salida. Estados: WaitingInputs, Running, Paused, BlockedOutput, Completed. No perder progreso por pausa; definir qué ocurre al destruir el edificio.
+Agricultura: parcela con fertilidad, humedad y etapa; progreso = tasa_base × fertilidad × agua × mano_de_obra × modificadores. Acotar factores y documentar unidades. En MVP puede simplificarse a producción periódica; estaciones, ganadería y metalurgia completa son posteriores.
+Comercio posterior: precio base × factor de escasez acotado; actualizar por intervalo, evitar arbitraje infinito mediante spread y costos de transporte. Usar oro o recurso de intercambio definido por escenario; no crear moneda moderna sin justificación.
+Aceptación: ejecutar 10.000 ticks de transferencias aleatorias y verificar conservación, ausencia de saldos negativos y liberación de reservas tras cancelaciones.
+
+# 37. CONSTRUCCIÓN, POBLACIÓN Y COMBATE
+
+## 37.1 Construcción
+Flujo: elegir definición → preview → validar → confirmar comando → reservar huella y costo → asignar trabajadores → avanzar progreso → completar → habilitar funciones. Preview verde/rojo acompañado de icono y motivo textual. Validar límites, pendiente, agua, ocupación, acceso, requisitos y recursos tanto en preview como al confirmar.
+- Huella discreta para edificios funcionales; decoración libre posterior con volumen de colisión. Rotar huella y accesos junto con modelo. No bloquear la única salida de una unidad sin advertencia o regla explícita.
+- Progreso inicial = trabajo acumulado / trabajo requerido; cada trabajador aporta tasa configurable con rendimientos decrecientes. Vida de obra y vida final separadas; no permitir reparación infinita gratuita.
+- Estados: Planned, UnderConstruction, Operational, Disabled, Destroyed. Solo Operational produce, aloja o entrena. Murallas posteriores usan conectores, esquinas y puertas; al abrir una puerta se actualiza navegación.
+- Aceptación: dos órdenes simultáneas no ocupan la misma celda ni gastan dos veces los recursos; cancelar libera huella; completar habilita capacidad exactamente una vez.
+
+## 37.2 Población
+En MVP, habitantes activos = aldeanos + militares vivos; capacidad = suma de plazas de edificios operativos. Reservar plaza al encolar entrenamiento. Si se pierde vivienda, no eliminar habitantes: bloquear nuevos entrenamientos hasta recuperar capacidad. Mostrar ocupación y plazas reservadas.
+- Fase 5: consumo periódico por persona, bienestar normalizado 0–100, empleo y crecimiento. Separar reclutamiento explícito del crecimiento demográfico automático; activar el segundo según modo para no duplicar nacimientos.
+- Sandbox avanzado: cohortes por edad/ocupación y agentes representativos; cada agente pertenece a una cohorte o se contabiliza individualmente, nunca ambos. Mantener identidad de militares y unidades seleccionables. Migración y mortalidad se aplican mediante transacciones registradas.
+- Si alimentos insuficientes, mostrar aviso y aplicar degradación gradual configurable antes de mortalidad. Evitar cascadas instantáneas sin posibilidad de reacción. Documentar simplificaciones históricas y demográficas.
+
+## 37.3 Combate
+- Cada unidad declara HP máximo, ataque, intervalo, alcance, tipo de daño, armadura, velocidad, visión y costo. Propuesta inicial: daño efectivo = max(1, floor(ataque × multiplicador_tipo × modificador_terreno − armadura)); los modificadores deben tener límites y orden documentado.
+- Validar objetivo vivo, hostil, visible y dentro de alcance. Resolver ataque en tick definido, no en callback de animación. Animación refleja resultado. Proyectiles visuales no aplican daño por segunda vez; si hay proyectil simulado, persistirlo.
+- Estados: Idle, Moving, SeekingTarget, Attacking, Retreating, Dead. Órdenes de postura: agresiva, defensiva, mantener posición; radio de persecución configurable. No perseguir indefinidamente por defecto.
+- Resolver muertes simultáneas de forma estable; retirar colisión, cancelar órdenes, liberar plazas y emitir evento una vez. No atacar aliados salvo regla de escenario explícita.
+- Balance inicial propuesto: soldado 100 HP, ataque 12, armadura 2, intervalo 1.2 s; aldeano 50 HP. Ajustar mediante pruebas, no presentar como medidas históricas.
+- Aceptación: atacar fuera de alcance no causa daño; pausa congela cooldown; una unidad muerta no vuelve a atacar; el mismo encuentro reproducido con igual estado y seed genera igual resultado dentro de la configuración soportada.
+
+# 38. TECNOLOGÍAS, IA, DIPLOMACIA Y EVENTOS
+
+- Tecnologías: grafo dirigido acíclico, validar ciclos y referencias; estados Locked, Available, Researching, Completed. Efectos declarativos con operación Add, Multiply o Unlock, orden estable y límites. Especificar si afecta unidades existentes o futuras; evitar aplicar dos veces al cargar.
+- IA: arquitectura de utilidad sencilla. Generar objetivos candidatos (comida, vivienda, defensa, ejército, expansión), calcular puntuación según necesidad, costo y personalidad, seleccionar acciones válidas mediante los mismos comandos del jugador. Usar cooldown e histéresis para evitar cambios continuos de objetivo.
+- Prioridad inicial IA: garantizar comida y plazas, mantener trabajadores, construir cuartel, entrenar defensa, explorar y atacar cuando alcance umbral configurable. Si no puede completar un objetivo, registrar motivo, reintentar con espera y buscar alternativa. No crear recursos gratis en dificultad normal.
+- Diplomacia: matriz por pares con estado neutral/aliado/hostil y tratados con vigencia. Validar transiciones y consecuencias sobre comercio, visibilidad y combate. Los cambios se aplican en tick definido. No confundir reputación con estado de guerra.
+- Eventos: scheduler independiente con contexto, trigger, cooldown, max_occurrences, exclusiones, duración, alcance y efectos tipados. Probabilidad por evaluación definida explícitamente; no depender de FPS. Para tasas por segundo usar conversión coherente al intervalo de evaluación.
+- Ciclo de evento: Eligible → Scheduled → Active → Resolved/Cancelled. Los efectos temporales tienen ID propio y se retiran exactamente una vez; no restaurar valores base sobrescribiendo otros modificadores activos.
+- Sequía de referencia: multiplicador agrícola 0.5 durante 300 s simulados, aviso previo configurable, ámbito regional; escasez y migración emergen de sistemas existentes. No imponer consecuencias duplicadas por script.
+- Aceptación: un evento de contexto incompatible nunca se activa; guardar durante sequía y cargar conserva duración restante y multiplicador; finalizar sequía no elimina otros efectos agrícolas.
+
+# 39. DIRECCIÓN ARTÍSTICA, AUDIO Y UX
+
+- Estética 3D estilizada de materiales naturales, siluetas reconocibles, adobe, piedra, madera y vegetación según región documentada. Evitar uniformidad de materiales entre culturas y anacronismos no señalados. Diferenciar equipos mediante acentos cromáticos, estandartes y símbolos, no recolorear todo el edificio.
+- Pipeline: Blender → glTF/GLB → importación Godot. Escala coherente, pivote al suelo, nombres estables, materiales reutilizables, colisiones simples y LOD cuando medido. Separar modelos, animaciones y definiciones de juego. Prohibir dependencia de rutas absolutas locales.
+- Animaciones mínimas: idle, walk, gather, carry, build, attack, death; transiciones sin deslizamiento excesivo. Edificios muestran obra y daño mediante estados visuales. Placeholders propios permitidos si están etiquetados y registrados.
+- Presupuestos iniciales orientativos: unidad cercana 1.500–4.000 triángulos, edificio común 2.000–10.000, texturas 512–1024 para elementos comunes; revisar según perfil GPU, instancing y distancia. No exigir estas cifras como garantía de rendimiento.
+- HUD: recursos arriba, minimapa y órdenes abajo, selección contextual; paneles secundarios no tapan información crítica. Mostrar costo, requisitos, duración, capacidad y motivo de bloqueo en tooltip. Minimapa permite centrar cámara y representa niebla de guerra.
+- Accesibilidad: escala UI 80–150%, texto legible, contraste suficiente, información no dependiente solo del color, atajos editables, volumen independiente música/efectos/voz, opción de reducir movimiento de cámara. Probar 1280×720 y 1920×1080.
+- Audio: feedback de selección, orden aceptada/rechazada, construcción, combate y alertas. Limitar repetición y simultaneidad; evitar saturación. Música original o licenciada, sin atribuir autenticidad histórica no demostrada.
+- Tutorial y notificaciones: agrupar alertas repetidas, priorizar amenaza/escasez/objetivos, permitir saltar tutorial. No mostrar controles de sistemas no implementados como si funcionaran.
+
+# 40. DATOS, PERSISTENCIA Y HERRAMIENTAS
+
+- JSON UTF-8, schema_version obligatorio, IDs estables en snake_case, claves de localización separadas. Validar campos requeridos, rangos, duplicados, referencias cruzadas, rutas de assets y ciclos antes de iniciar partida. Error incluye archivo, campo y motivo. No aceptar silenciosamente datos inválidos.
+- Definiciones inmutables durante partida; estado runtime separado. Guardar ID de definición, versión de contenido y modificadores aplicados. Las unidades usan ID persistente independiente de Node.Name.
+- Guardado en user://, nunca en res://. Snapshot consistente en límite de tick; escritura temporal, verificación de integridad y reemplazo atómico cuando plataforma lo permita. Conservar último guardado válido y rotación configurable de 3 autoguardados.
+- Formato inicial: manifiesto JSON y payload serializado versionado; SQLite para catálogo de partidas/campañas cuando aporte valor. No introducir dependencia SQLite antes de justificarla; evitar dos fuentes autoritativas del mismo estado.
+- Manifiesto: save_id, schema_version, game_version, content_version, generator_version, timestamp UTC, scenario_id, tick, checksum. Payload: mapa base y cambios, entidades, inventarios/reservas, trabajos, colas, RNG, eventos, IA, diplomacia, objetivos, niebla y órdenes pendientes.
+- Carga: validar → migrar copia si existe migración → reconstruir mundo → entidades → referencias → índices de navegación → estado de sistemas → UI. No sustituir partida activa hasta validar la nueva. Versión futura incompatible: informar y preservar archivo.
+- Editor posterior usa mismas definiciones y validadores; undo/redo mediante comandos, exportación versionada y prueba de escenario desde editor. No ejecutar scripts arbitrarios contenidos en archivos importados.
+- Aceptación: guardar/cargar en mitad de construcción, combate y evento conserva estado; archivo truncado no destruye respaldo; IDs huérfanos generan error controlado; ejecutar 100 ticks tras cargar y comparar estado con ejecución continua cuando determinismo sea soportado.
+
+# 41. RENDIMIENTO, QA Y CRITERIOS DE ENTREGA
+
+## 41.1 Presupuestos medibles
+Hardware de referencia original: Ryzen 7 5700G, 32 GB RAM, iGPU, Windows 10/11. Objetivo propuesto: escenario pequeño 128×128 con 100 unidades, 1080p preset bajo/medio, mediana ≥60 FPS y p95 de frame ≤25 ms; tick p95 ≤10 ms a 1×. Son metas pendientes de medición, no garantías. Registrar preset, driver, build, seed y versión.
+- Estrés: 100/300/500 unidades, mapas 128/256/512 celdas, 2–4 facciones, velocidades 1×/4×. Medir frame time p50/p95/p99, tick time, memoria, GC, cola de rutas, entidades activas y tiempo de guardado/carga. Ejecutar calentamiento de 30 s y captura de 120 s; repetir 3 veces.
+- Prueba larga: 2 h reales de sandbox o ejecución acelerada equivalente claramente identificada; verificar ausencia de crecimiento no acotado de memoria, reservas huérfanas y errores recurrentes. No inferir rendimiento de iGPU a partir de una máquina distinta.
+- Optimizar después de perfilar: primero algoritmo y frecuencia, luego pooling, instancing, LOD y chunks. Hilos solo para trabajo aislado; cambios de escena Godot en hilo principal. GDExtension solo con evidencia y benchmark comparativo.
+
+## 41.2 Matriz de puertas de fase
+F0: versiones verificadas, proyecto .NET compila, escena arranca, documentación y comandos reproducibles.
+F1: mapa visible, cámara completa, límites, conversión de coordenadas y seed reproducible.
+F2: selección individual/múltiple, órdenes, obstáculos, ruta imposible controlada y snapshot básico.
+F3: ciclo de recolección completo, depósitos llenos, recurso agotado y conservación contable.
+F4: preview, costos, cancelación, reparación, huellas y guardado de obra en progreso.
+F5: capacidad, entrenamiento, consumo, pérdida de vivienda y recuperación.
+F6: receta completa, falta de insumos, bloqueo de salida y reanudación.
+F7: ataque, daño, muerte, formación, victoria/derrota básica y niebla de guerra.
+F8: requisitos, investigación, desbloqueo, efectos únicos y validación de ciclos.
+F9: dos facciones con diferencias medibles, assets trazables y contexto histórico aprobado.
+F10: IA completa una partida sin recursos artificiales en normal; probar al menos 3 seeds; guardado integral y vertical slice.
+F11: eventos contextuales, duración, efectos combinados y restauración.
+F12: comercio conservativo, tratados, cambios de hostilidad y rutas interrumpidas.
+F13: sandbox prolongado, pausa/velocidad, expansión y reconciliación de cohortes.
+F14: campaña con inicio, objetivos, narrativa, éxito/fracaso y continuidad guardada.
+F15: crear, validar, exportar y jugar escenario propio.
+F16: build exportada Windows, tutorial, opciones, licencias, regresión y rendimiento medido.
+
+Cada puerta requiere prueba automatizada cuando sea viable y smoke test manual o equivalente verificable. Si falta entorno gráfico, marcar prueba visual pendiente; no declarar fase completamente aprobada. Severidades: P0 pérdida de datos/crash general; P1 bloqueo de bucle principal; P2 fallo funcional con alternativa; P3 defecto menor. No avanzar con P0/P1 abiertos del alcance activo.
+
+# 42. PROTOCOLO DE TRABAJO AUTÓNOMO Y CONTINUIDAD
+
+- Antes de editar: inspeccionar git status, estructura, instrucciones del repositorio, CURRENT_STATUS y NEXT_TASK. No revertir cambios ajenos. Identificar versión de Godot .NET y SDK mediante comandos reales; fijar versiones compatibles en documentación y global.json si corresponde. No instalar herramientas ni descargar dependencias de forma invasiva sin autorización cuando el entorno lo requiera.
+- Crear una tarea pequeña con ID, objetivo, archivos, dependencias, criterios de aceptación y exclusiones. Implementar el recorrido funcional mínimo de extremo a extremo. No reescribir arquitectura por preferencias estéticas.
+- Verificar con dotnet build y dotnet test donde corresponda; verificar importación y ejecución headless con el ejecutable Godot .NET realmente disponible. Registrar comando exacto, código de salida y resultado. El modo headless no acredita calidad visual ni FPS reales.
+- Mantener pruebas de dominio separadas de integración Godot; fixtures reproducibles y seeds fijos. Añadir regresión para cada defecto corregido. No ocultar fallos mediante deshabilitación de pruebas.
+- Control de versiones: ignorar .godot/, bin/, obj/, secretos y temporales; conservar archivos fuente y metadatos requeridos por la versión de Godot. Git LFS solo para binarios que lo justifiquen. No hacer push, reset destructivo ni publicar builds sin autorización.
+- Documentación adicional: ADR/ para decisiones arquitectónicas, BALANCE.md para valores y fórmulas, BENCHMARKS.md para mediciones, ASSET_LICENSES.md, KNOWN_ISSUES.md y REQUIREMENTS_TRACE.md para vincular requisitos con pruebas.
+- Estado por requisito: NotStarted, InProgress, ImplementedUnverified, Verified, Blocked. No usar porcentajes arbitrarios. CURRENT_STATUS registra versión, fase, commit si existe, funciones verificadas, bloqueos y comandos de reproducción.
+- NEXT_TASK: una tarea concreta y acotada, precondiciones, archivos relevantes, pasos, prueba esperada y condición de cierre. Actualizar al terminar cada sesión, incluso si hubo bloqueo. No repetir trabajo ya verificado salvo regresión.
+- Si existe contradicción: preservar datos y código, documentar opciones, aplicar solo decisiones reversibles dentro del alcance; pedir decisión cuando cambie plataforma, motor, alcance comercial, tratamiento histórico sensible o arquitectura de forma costosa.
+- Informe final de cada tarea: objetivo, cambios, pruebas realmente ejecutadas, pruebas pendientes, resultados, problemas, decisiones y siguiente acción. No afirmar que se trabajó en archivos que no se inspeccionaron.
+
+# 43. INVESTIGACIÓN Y TRAZABILIDAD HISTÓRICA
+
+Cada elemento de contenido debe asociarse a region_id, period_id, source_refs, certainty y creative_notes. Clasificación: evidencia material/documental, reconstrucción plausible, tradición narrativa, licencia creativa. Registrar autor/institución, título, fecha, URL o referencia bibliográfica, página cuando exista y qué afirmación respalda. No inventar citas ni fechas. Diferenciar cronología histórica de cronología narrativa. Las edades de juego son abstracciones de progresión, no una periodización universal.
+Para cada escenario definir intervalo temporal, región, facciones compatibles, tecnología disponible, perfil de eventos, reglas alternativas y texto introductorio que distinga ficción de evidencia. Evitar estereotipos culturales y representar pueblos como sociedades complejas, no como rasgos morales innatos.
+
+# 44. PRIMERA EJECUCIÓN — CHECKLIST FASE 0
+
+1. Inspeccionar entorno y repositorio; si ya existe proyecto, no recrearlo.
+2. Verificar Godot 4 .NET, SDK compatible, Git y capacidad de exportación Windows; registrar versiones reales y faltantes.
+3. Crear estructura mínima de la sección 6, sin clases vacías para sistemas futuros. Establecer composición de partida, menú mínimo y escena de prueba.
+4. Crear proyecto de pruebas de dominio y una prueba de humo del reloj o contrato de comandos.
+5. Configurar datos de ejemplo validados, logging y documentación de comandos.
+6. Ejecutar compilación, pruebas, importación y arranque disponibles. Registrar resultados y capturas solo si se obtuvieron realmente.
+7. Actualizar estado, roadmap y NEXT_TASK con planificación de F1. Detenerse ante bloqueo crítico; no sustituir Godot por una web o una maqueta para fingir avance.
+
+La fase 0 no requiere assets definitivos, combate, economía ni campañas. Su éxito consiste en una base real, reproducible y verificable sobre la que se pueda construir el juego.
+
+---
+
+# INSTRUCCIÓN FINAL
+
+Tu misión no es producir rápidamente una maqueta que parezca un videojuego.
+
+Tu misión es construir, fase por fase, una base técnica sólida para un videojuego de estrategia y simulación de civilizaciones que pueda crecer durante meses de desarrollo.
+
+Pensá siempre en el producto final, pero trabajá con objetivos pequeños, verificables y funcionales.
+
+La prioridad es crear primero un mundo que funcione, después una civilización que pueda vivir en él, luego una economía, una ciudad, un ejército y finalmente un imperio.
+
+**TESTAMENT debe ser un mundo que el jugador quiera habitar, construir y desarrollar, no solamente un tablero donde ganar batallas.**
